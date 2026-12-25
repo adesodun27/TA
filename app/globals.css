@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: #EEF0F7; color: #151A3D; font-family: 'Familjen Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 3px solid #F2B705; outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .h2 { @apply text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.1] tracking-tight; }
+  .navlink { @apply rounded-full px-3 py-2 text-[15px] text-paper/80 transition-colors hover:bg-white/10 hover:text-paper; }
+
+  /* Buttons: marigold is only for the main action in each place. */
+  .btn-primary { @apply inline-flex min-h-[52px] items-center rounded-full bg-marigold px-7 text-[17px] font-semibold text-deep transition-colors hover:bg-[#FFC929]; }
+  .btn-ghost { @apply inline-flex min-h-[52px] items-center rounded-full px-7 text-[17px] font-semibold text-paper ring-1 ring-inset ring-paper/40 transition-colors hover:bg-white/10; }
+  .btn-dark { @apply inline-flex min-h-[48px] items-center rounded-full bg-deep px-6 text-[16px] font-semibold text-paper transition-colors hover:bg-indigo; }
+  .btn-outline { @apply inline-flex min-h-[48px] items-center rounded-full px-6 text-[16px] font-semibold text-deep ring-1 ring-inset ring-deep/35 transition-colors hover:bg-deep/5; }
+  .pill-primary { @apply inline-flex min-h-[42px] items-center rounded-full bg-marigold px-5 text-[15px] font-semibold text-deep hover:bg-[#FFC929]; }
+  .pill-ghost { @apply inline-flex min-h-[42px] items-center rounded-full px-5 text-[15px] font-semibold text-paper ring-1 ring-inset ring-paper/40 hover:bg-white/10; }
+
+  .chip { @apply rounded-full bg-deep/[0.07] px-3 py-1 text-[13.5px] text-ink/80; }
+}
+
+/* Screenshots scroll gently on hover, so you see more of the page. */
+.shot { transition: transform 1.6s cubic-bezier(.2,.8,.2,1), object-position 3s ease; }
+a:hover .shot { transform: scale(1.03); object-position: center 80%; }
+.mock { transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
+.prow:hover .mock { transform: translateY(-8px) rotate(-1.5deg); }
+
+/* Adire dots as a static pattern for the About block and the contact band. */
+.adire-static {
+  background-color: #1A2263;
+  background-image: radial-gradient(rgba(160,176,255,.22) 1.6px, transparent 1.8px), radial-gradient(rgba(160,176,255,.22) 1.6px, transparent 1.8px);
+  background-size: 26px 26px; background-position: 0 0, 13px 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot, .mock { transition: none; }
+}
